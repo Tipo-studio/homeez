@@ -175,7 +175,7 @@
   .portal-header { min-height: 58px; padding: 0 16px; }
   .portal-sidebar { padding: 6px 12px; border-right: 0; border-bottom: 1px solid var(--edge); }
   .portal-sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
-  .portal-sidebar .portal-secondary, .sidebar-toggle { display: none; }
+  .sidebar-toggle { display: none; }
   .portal-main { padding: 24px 16px 32px; }
   .quote-layout, .review-layout { grid-template-columns: minmax(0, 1fr); }
 }
