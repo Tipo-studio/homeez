@@ -47,6 +47,24 @@ h3 { font: 600 18px/24px Inter, system-ui, sans-serif; letter-spacing: -.01em; }
 .page { padding: 24px; }
 .navigation, .hero, .highlights, .section { border: 1px solid var(--frame); }
 .navigation { height: 74px; padding-inline: 23px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.navigation-sticky { position: sticky; top: 0; z-index: 10; background: var(--paper); }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.navigation .header-actions { justify-self: end; }
+.profile-button {
+  display: inline-grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.profile-button:hover { background: #eae7de; }
+.profile-button span { display: grid; justify-items: center; gap: 2px; }
+.profile-button span::before, .profile-button span::after { content: ""; border: 1.5px solid currentColor; }
+.profile-button span::before { width: 6px; height: 6px; border-radius: 50%; }
+.profile-button span::after { width: 14px; height: 7px; border-radius: 8px 8px 2px 2px; }
 .brand { display: inline-flex; align-items: center; gap: 14px; justify-self: start; font-size: 25px; font-weight: 600; letter-spacing: -.8px; }
 .brand img { box-sizing: content-box; padding: 3px; background: #262626; border-radius: 8px; }
 .navigation nav { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); font: 14px/24px var(--mono); }
@@ -227,12 +245,14 @@ code { font: inherit; }
   .integration-art { transform: scale(.8); transform-origin: right center; }
   .faq dl > div { grid-template-columns: minmax(150px, 30%) 1fr; gap: 20px; }
 }
-@media (max-width: 560px) {
-  .page { padding: 8px; }
+@media (max-width: 720px) {
   .navigation { height: auto; min-height: 74px; grid-template-columns: 1fr auto; gap: 12px; padding: 12px; }
   .navigation nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; }
   .navigation .brand { font-size: 21px; }
   .contact { min-width: 108px; font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .page { padding: 8px; }
   .hero { height: auto; }
   .hero-art { width: 830px; height: auto; top: 70px; }
   .cross-grid { top: auto; bottom: 0; }
