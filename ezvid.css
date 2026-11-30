@@ -48,6 +48,7 @@ h3 { font: 600 18px/24px Inter, system-ui, sans-serif; letter-spacing: -.01em; }
 .navigation, .hero, .highlights, .section { border: 1px solid var(--frame); }
 .navigation { height: 74px; padding-inline: 23px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .navigation-sticky { position: sticky; top: 0; z-index: 10; background: var(--paper); }
+#providers, #features { scroll-margin-top: 88px; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .navigation .header-actions { justify-self: end; }
 .header-button {
@@ -253,6 +254,7 @@ code { font: inherit; }
   .faq dl > div { grid-template-columns: minmax(150px, 30%) 1fr; gap: 20px; }
 }
 @media (max-width: 720px) {
+  #providers, #features { scroll-margin-top: 136px; }
   .navigation { height: auto; min-height: 74px; grid-template-columns: 1fr auto; gap: 12px; padding: 12px; }
   .navigation nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; }
   .navigation .brand { font-size: 21px; }
