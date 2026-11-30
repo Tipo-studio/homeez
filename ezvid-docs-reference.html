@@ -4,39 +4,112 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movies API Gateway | Ezvid</title>
+  <link rel="stylesheet" href="ezvid.css">
+  <link rel="stylesheet" href="ezvid-docs.css">
+  <script src="ezvid-docs.js" defer></script>
 </head>
 <body>
-  <main id="reference">
-    <p role="status">Loading the Ezvid API reference…</p>
-    <noscript><p><a href="https://api.ezvid.net/openapi.json">Download the Ezvid OpenAPI document</a>.</p></noscript>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
-  <script>
-    async function loadOpenApi(url, options) {
-      const response = await fetch(url, options);
-      if (!response.ok) throw new Error(`OpenAPI request failed: ${response.status}`);
-      const spec = await response.json();
-      if (!spec.openapi || !spec.paths) throw new Error("Invalid OpenAPI document");
-      return spec;
-    }
-
-    async function renderReference() {
-      const reference = document.querySelector("#reference");
-      try {
-        const spec = await loadOpenApi("https://api.ezvid.net/openapi.json", { signal: AbortSignal.timeout(3500) })
-          .catch(() => loadOpenApi("assets/ezvid/openapi.json"));
-        if (!spec.servers?.length) spec.servers = [{ url: "https://api.ezvid.net" }];
-        Scalar.createApiReference("#reference", { content: spec });
-      } catch {
-        reference.textContent = "The API reference could not load. ";
-        const download = document.createElement("a");
-        download.href = "https://api.ezvid.net/openapi.json";
-        download.textContent = "Download the OpenAPI document";
-        reference.append(download);
-      }
-    }
-
-    renderReference();
-  </script>
+  <div class="page api-reference">
+    <header class="reference-header">
+      <div>
+        <a class="brand" href="ezvid.html" target="_top"><img src="assets/ezvid/1b883.svg" alt=""> Ezvid</a>
+        <span class="reference-label">API reference</span>
+      </div>
+      <nav aria-label="Reference links">
+        <a href="ezvid-guide.html" target="_top"><img src="assets/ezvid/c6849.svg" alt=""> Setup guide</a>
+        <a href="https://drama.ezvid.net/login?next=%2Fapi-keys" target="_blank" rel="noopener"><img src="assets/ezvid/cad21.svg" alt=""> API keys</a>
+      </nav>
+    </header>
+    <div class="hatch reference-hatch" aria-hidden="true"><img src="assets/ezvid/96acf.svg" alt=""></div>
+    <div class="reference-layout">
+      <aside class="reference-sidebar">
+        <label class="reference-search">
+          <img src="assets/ezvid/b9696.svg" alt="">
+          <input id="reference-search" type="search" placeholder="Search docs" aria-label="Search docs">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <nav aria-label="API endpoints">
+          <a class="reference-intro-link" href="#description/introduction" aria-current="location">Introduction</a>
+          <div id="reference-groups"></div>
+        </nav>
+        <button class="reference-button open-client" type="button" data-test disabled><img src="assets/ezvid/85adf.svg" alt=""> Open API Client</button>
+      </aside>
+      <main class="reference-content">
+        <section class="reference-row" id="description/introduction" aria-labelledby="reference-title">
+          <div>
+            <div class="reference-versions"><span id="api-version">1.0.0</span><span id="openapi-version">OpenAPI 3.0.0</span></div>
+            <h1 id="reference-title">Movies API Gateway</h1>
+            <p class="reference-description">Access provider-specific movie and short-drama APIs through a single gateway. Requests use an API key and count toward your quota.</p>
+            <a class="reference-button" href="https://api.ezvid.net/openapi.json"><img src="assets/ezvid/c6849.svg" alt=""> Download OpenAPI document <img src="assets/ezvid/85adf.svg" alt=""></a>
+          </div>
+          <div class="reference-tools">
+            <section class="reference-panel" aria-labelledby="auth-title">
+              <header>
+                <h2 id="auth-title"><img src="assets/ezvid/cad21.svg" alt=""> Authentication</h2>
+                <select id="auth-scheme" aria-label="Authentication scheme"><option>ApiKeyAuth</option></select>
+              </header>
+              <div class="reference-auth-row"><span>Name</span><code id="auth-name">X-API-Key</code></div>
+              <div class="reference-auth-row">
+                <label for="auth-value">Value</label>
+                <input id="auth-value" type="password" placeholder="YOUR_API_KEY" autocomplete="off" spellcheck="false">
+                <button class="reference-icon" type="button" id="auth-visibility" aria-label="Show credential" aria-pressed="false"><img src="assets/ezvid/f085a.svg" alt=""></button>
+              </div>
+            </section>
+            <section class="reference-panel" aria-labelledby="libraries-title">
+              <header><h2 id="libraries-title"><img src="assets/ezvid/936a6.svg" alt=""> Client libraries</h2></header>
+              <div class="reference-libraries" role="group" aria-label="Request language">
+                <button type="button" data-language="shell" aria-pressed="true">Shell</button>
+                <button type="button" data-language="ruby" aria-pressed="false">Ruby</button>
+                <button type="button" data-language="node" aria-pressed="false">Node.js</button>
+                <button type="button" data-language="php" aria-pressed="false">PHP</button>
+                <button type="button" data-language="python" aria-pressed="false">Python</button>
+                <select id="reference-more" aria-label="More languages"><option value="">More</option><option value="javascript">JavaScript</option><option value="go">Go</option></select>
+              </div>
+              <div class="reference-client"><select id="reference-client" aria-label="Request client"><option value="curl">Shell cURL</option><option value="wget">Shell Wget</option></select></div>
+            </section>
+          </div>
+        </section>
+        <p id="reference-status" role="status">Loading API endpoints…</p>
+        <section class="reference-row reference-group" aria-labelledby="reference-group-title" hidden>
+          <h2 id="reference-group-title"></h2>
+          <section class="reference-panel" aria-labelledby="operations-title">
+            <header><h3 id="operations-title">Operations</h3><span id="operations-count"></span></header>
+            <ul id="reference-operations"></ul>
+          </section>
+        </section>
+        <section class="reference-operation" id="reference-operation" aria-labelledby="reference-operation-title" hidden>
+          <header class="reference-operation-header">
+            <h2 id="reference-operation-title"></h2>
+            <div>
+              <span id="reference-required"><img src="assets/ezvid/bd02a.svg" alt=""> Auth required</span>
+              <button class="reference-button" id="copy-markdown" type="button"><img src="assets/ezvid/31d5c.svg" alt=""> Copy as Markdown</button>
+            </div>
+          </header>
+          <div class="reference-row">
+            <div id="operation-details"></div>
+            <div class="reference-code">
+              <div class="reference-code-header"><div id="request-route"></div><span id="request-client-label">Shell cURL</span></div>
+              <pre tabindex="0"><code id="request-code"></code></pre>
+              <div class="reference-code-footer">
+                <button type="button" id="copy-request">Copy request</button>
+                <button type="button" class="reference-button" data-test>Test request</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <noscript><p><a href="https://api.ezvid.net/openapi.json">Download the Ezvid OpenAPI document</a>.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <dialog class="reference-dialog" aria-labelledby="request-title">
+    <form id="request-form">
+      <header><h2 id="request-title">Test request</h2><button class="reference-button" type="button" id="close-request">Close</button></header>
+      <p id="test-route"></p>
+      <div id="test-fields"></div>
+      <button class="reference-button" type="submit">Send request</button>
+      <p id="test-status" role="status"></p>
+      <pre id="test-response" tabindex="0" hidden></pre>
+    </form>
+  </dialog>
 </body>
 </html>
