@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="ezvid-guide.css">
   <link rel="stylesheet" href="ezvid-docs.css">
   <script src="ezvid-portal.js" defer></script>
+  <script src="ezvid-docs.js" defer></script>
 </head>
 <body>
   <div class="page guide docs">
@@ -42,14 +43,14 @@
             <a href="#introduction">Introduction</a>
             <a href="#authentication">Authentication</a>
             <a href="#quick-start">Quick start</a>
-            <a href="#endpoints">Provider endpoints</a>
+            <a href="#endpoints">API reference</a>
             <a href="#pagination">Pagination</a>
           </nav>
         </aside>
         <div class="guide-content">
           <section id="introduction" aria-labelledby="introduction-title">
             <h2 id="introduction-title">Introduction</h2>
-            <p>The Ezvid API gateway routes requests to provider-specific endpoints and applies rate limits to API keys. Use it to fetch catalogs, search for titles, look up series and episodes, or retrieve playback URLs where the provider supports them.</p>
+            <p>Gateway distributing provider-specific APIs via rate-limited API keys.</p>
             <dl class="docs-facts">
               <div><dt>Base URL</dt><dd><code>https://api.ezvid.net</code></dd></div>
               <div><dt>API version</dt><dd><code>1.0.0</code></dd></div>
@@ -76,14 +77,15 @@
             <p class="guide-label" role="status" data-copy-status></p>
           </section>
           <section id="endpoints" aria-labelledby="endpoints-title">
-            <h2 id="endpoints-title">Provider endpoints</h2>
-            <p>Endpoints and parameter names vary by provider. Use these examples to get oriented, then check the <a href="https://api.ezvid.net/docs#description/introduction">complete API reference</a> for your provider.</p>
-            <ul class="docs-endpoints">
-              <li><span class="docs-method">GET</span><code>/api/dramawave/langs</code><span>List supported DramaWave languages.</span></li>
-              <li><span class="docs-method">GET</span><code>/api/dramawave/home</code><span>Load a DramaWave home module.</span></li>
-              <li><span class="docs-method">GET</span><code>/api/starshort/search</code><span>Search titles by keyword.</span></li>
-              <li><span class="docs-method">GET</span><code>/api/netshort/detail/{id}</code><span>Fetch NetShort series details by ID.</span></li>
-            </ul>
+            <h2 id="endpoints-title">API reference</h2>
+            <p>Browse endpoints by provider or search by method, path, or operation. <a href="https://api.ezvid.net/openapi.json">Download OpenAPI JSON</a>.</p>
+            <div class="docs-filters" hidden>
+              <label>Search endpoints<input id="docs-search" type="search" placeholder="e.g. StarShort or /search"></label>
+              <label>Provider or group<select id="docs-group"><option value="">All groups</option></select></label>
+            </div>
+            <p id="docs-results" class="guide-label" role="status">Loading API reference…</p>
+            <div id="docs-directory" class="docs-directory"></div>
+            <noscript><p><a href="https://api.ezvid.net/docs#description/introduction">Browse the official API reference</a>.</p></noscript>
           </section>
           <section id="pagination" aria-labelledby="pagination-title">
             <h2 id="pagination-title">Pagination</h2>
