@@ -29,6 +29,7 @@
   --line: #e5e5e5;
   --mono: "Roboto Mono", monospace;
   --display: "Jersey 15", Impact, sans-serif;
+  --site-max-width: 1440px;
   --gutter: clamp(24px, 6.7vw, 96px);
 }
 * { box-sizing: border-box; }
@@ -42,7 +43,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 h1, h2 { font: 400 clamp(36px, 5vw, 56px)/1.2857 var(--display); }
 h2 { color: #0a0a0a; }
 h3 { font: 600 18px/24px Inter, system-ui, sans-serif; letter-spacing: -.01em; }
-.page { max-width: 1440px; margin: auto; padding: 24px; }
+.page, .portal, .auth-page { max-width: var(--site-max-width); margin-inline: auto; }
+.page { padding: 24px; }
 .navigation, .hero, .highlights, .section { border: 1px solid var(--frame); }
 .navigation { height: 74px; padding-inline: 23px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .brand { display: inline-flex; align-items: center; gap: 14px; justify-self: start; font-size: 25px; font-weight: 600; letter-spacing: -.8px; }

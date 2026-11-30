@@ -149,7 +149,7 @@
 .crypto-method { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--frame); border-radius: 4px; background: var(--soft); margin-bottom: 16px; }
 .crypto-method > img:last-child { margin-left: auto; }
 .review-note { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding: 14px 16px; color: var(--muted); font-size: 12px; }
-.auth-page { max-width: 1440px; margin: auto; padding: 24px; }
+.auth-page { padding: 24px; }
 .auth-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 0 23px; border: 1px solid var(--frame); }
 .auth-divider { height: 22px; overflow: hidden; border-inline: 1px solid var(--frame); }
 .auth-stage { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: start; min-height: 760px; padding: 82px 15px 42px; overflow: hidden; border: 1px solid var(--frame); }
