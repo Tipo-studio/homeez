@@ -4,13 +4,7 @@
 .api-reference button, .reference-dialog button { cursor: pointer; }
 .api-reference button:disabled { cursor: default; opacity: .55; }
 .api-reference :focus-visible, .reference-dialog :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.reference-header, .reference-layout { border: 1px solid var(--ink); }
-.reference-header { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; padding: 10px 22px; }
-.reference-header > div, .reference-header nav, .reference-header nav a { display: flex; align-items: center; gap: 12px; }
-.reference-header nav { gap: 24px; }
-.reference-header .brand { gap: 7px; font-size: 22px; }
-.reference-label { padding-left: 16px; border-left: 1px solid var(--ref-edge); font-size: 14px; }
-.reference-hatch { height: 22px; }
+.reference-layout { border: 1px solid var(--ink); }
 .reference-layout { display: grid; grid-template-columns: minmax(215px, 272px) minmax(0, 1fr); min-height: 900px; }
 .reference-sidebar { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 8px; max-height: 100dvh; padding: 20px 16px; background: var(--alternate); }
 .reference-search { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 8px 4px 10px; border: 1px solid var(--ink); background: var(--ref-panel); }
@@ -92,14 +86,11 @@
   .reference-row { gap: 20px; }
 }
 @media (max-width: 740px) {
-  .reference-header { flex-wrap: wrap; padding-inline: 12px; }
   .reference-layout, .reference-row { grid-template-columns: minmax(0, 1fr); }
   .reference-sidebar { position: static; max-height: 330px; border-bottom: 1px solid var(--ink); }
   .reference-content { border-left: 0; padding-inline: 14px; }
   .reference-search kbd { display: none; }
 }
 @media (max-width: 400px) {
-  .reference-header nav { gap: 12px; }
-  .reference-header nav a { gap: 5px; }
   .reference-code-header { flex-wrap: wrap; }
 }
