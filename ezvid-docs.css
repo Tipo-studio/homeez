@@ -1,0 +1,18 @@
+.docs-facts, .docs-endpoints { margin-top: 24px; border: 1px solid var(--frame); background: var(--alternate); }
+.docs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.docs-facts > div { padding: 12px 16px; }
+.docs-facts > div + div { border-left: 1px solid var(--frame); }
+.docs-facts dt { margin-bottom: 4px; color: var(--muted); font: 12px/1.5 var(--mono); }
+.docs-facts dd { font-size: 14px; }
+.docs-code { margin-inline: 0; }
+.docs-code-body { display: flex; align-items: flex-start; padding: 12px; gap: 12px; }
+.docs-code-body pre { flex: 1; min-width: 0; overflow: auto; padding: 4px; white-space: pre; }
+.docs-code-body .button { flex: none; cursor: pointer; }
+.docs-endpoints li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 4px 12px; padding: 14px 16px; }
+.docs-endpoints li + li { border-top: 1px solid var(--frame); }
+.docs-endpoints li > span:last-child { grid-column: 2; color: var(--muted); font-size: 14px; }
+.docs-method { padding: 2px 6px; background: var(--ink); color: var(--alternate); font: 12px/1.5 var(--mono); }
+@media (max-width: 540px) {
+  .docs-facts { grid-template-columns: 1fr; }
+  .docs-facts > div + div { border-left: 0; border-top: 1px solid var(--frame); }
+}

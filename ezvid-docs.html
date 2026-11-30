@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how to authenticate, make your first Ezvid API request, and work with provider-specific endpoints.">
+  <title>API documentation | Ezvid</title>
+  <link rel="stylesheet" href="ezvid.css">
+  <link rel="stylesheet" href="ezvid-guide.css">
+  <link rel="stylesheet" href="ezvid-docs.css">
+  <script src="ezvid-portal.js" defer></script>
+</head>
+<body>
+  <div class="page guide docs">
+    <header class="navigation">
+      <a class="brand" href="ezvid.html"><img src="assets/ezvid/ee292.svg" alt="" width="36" height="36"> Ezvid</a>
+      <nav aria-label="Main navigation">
+        <a href="ezvid.html">Overview</a>
+        <a href="ezvid-guide.html">Setup guide</a>
+        <a href="ezvid-docs.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-button" href="https://t.me/ezvidnet/1">Contact us</a>
+        <a class="header-button profile-button" href="ezvid-sign-in.html" aria-label="Profile" title="Profile"><span class="profile-icon" aria-hidden="true"></span></a>
+      </div>
+    </header>
+    <div class="hatch" aria-hidden="true"><img src="assets/ezvid/a2b7e.svg" alt=""></div>
+    <main>
+      <section class="guide-intro" aria-labelledby="docs-title">
+        <h1 id="docs-title">API documentation</h1>
+        <p>Use the Ezvid gateway to access short-drama APIs for individual providers. Authenticate requests with an API key and use the reference to look up each provider’s endpoints.</p>
+        <div class="guide-actions">
+          <a class="button primary" href="#quick-start">Make a request</a>
+          <a class="button" href="https://api.ezvid.net/docs#description/introduction">Open API reference</a>
+        </div>
+      </section>
+      <div class="hatch" aria-hidden="true"><img src="assets/ezvid/a2b7e.svg" alt=""></div>
+      <div class="guide-layout">
+        <aside class="guide-sidebar">
+          <nav aria-label="On this page">
+            <p class="guide-label">On this page</p>
+            <a href="#introduction">Introduction</a>
+            <a href="#authentication">Authentication</a>
+            <a href="#quick-start">Quick start</a>
+            <a href="#endpoints">Provider endpoints</a>
+            <a href="#pagination">Pagination</a>
+          </nav>
+        </aside>
+        <div class="guide-content">
+          <section id="introduction" aria-labelledby="introduction-title">
+            <h2 id="introduction-title">Introduction</h2>
+            <p>The Ezvid API gateway routes requests to provider-specific endpoints and applies rate limits to API keys. Use it to fetch catalogs, search for titles, look up series and episodes, or retrieve playback URLs where the provider supports them.</p>
+            <dl class="docs-facts">
+              <div><dt>Base URL</dt><dd><code>https://api.ezvid.net</code></dd></div>
+              <div><dt>API version</dt><dd><code>1.0.0</code></dd></div>
+              <div><dt>API key header</dt><dd><code>X-API-Key</code></dd></div>
+            </dl>
+          </section>
+          <section id="authentication" aria-labelledby="authentication-title">
+            <h2 id="authentication-title">Authentication</h2>
+            <p>Send your key in the <code>X-API-Key</code> header on requests to protected provider endpoints. Store the key in a server-side environment variable and call Ezvid from your backend.</p>
+            <p>Need a key? Follow the <a href="ezvid-guide.html">setup guide</a> to select providers and a request quota.</p>
+          </section>
+          <section id="quick-start" aria-labelledby="quick-start-title">
+            <h2 id="quick-start-title">Quick start</h2>
+            <p>With <code>EZVID_API_KEY</code> set in your shell, search StarShort using a key with StarShort access. The <code>keyword</code> query parameter is required. You can also send <code>locale</code>.</p>
+            <figure class="guide-code docs-code">
+              <figcaption>Search StarShort</figcaption>
+              <div class="docs-code-body">
+                <pre tabindex="0"><code>curl --request GET \
+  'https://api.ezvid.net/api/starshort/search?keyword=love' \
+  --header "X-API-Key: ${EZVID_API_KEY}"</code></pre>
+                <button type="button" class="button" data-copy>Copy</button>
+              </div>
+            </figure>
+            <p class="guide-label" role="status" data-copy-status></p>
+          </section>
+          <section id="endpoints" aria-labelledby="endpoints-title">
+            <h2 id="endpoints-title">Provider endpoints</h2>
+            <p>Endpoints and parameter names vary by provider. Use these examples to get oriented, then check the <a href="https://api.ezvid.net/docs#description/introduction">complete API reference</a> for your provider.</p>
+            <ul class="docs-endpoints">
+              <li><span class="docs-method">GET</span><code>/api/dramawave/langs</code><span>List supported DramaWave languages.</span></li>
+              <li><span class="docs-method">GET</span><code>/api/dramawave/home</code><span>Load a DramaWave home module.</span></li>
+              <li><span class="docs-method">GET</span><code>/api/starshort/search</code><span>Search titles by keyword.</span></li>
+              <li><span class="docs-method">GET</span><code>/api/netshort/detail/{id}</code><span>Fetch NetShort series details by ID.</span></li>
+            </ul>
+          </section>
+          <section id="pagination" aria-labelledby="pagination-title">
+            <h2 id="pagination-title">Pagination</h2>
+            <p>When a DramaWave home response includes <code>nextCursor</code>, send its value as the <code>cursor</code> query parameter on <code>GET /api/dramawave/loadmore</code>. Keep the value unchanged and let your HTTP client encode it.</p>
+            <p>Other endpoints may require the cursor to go back to the same endpoint that returned it. Check the reference for the endpoint you are calling.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div class="hatch" aria-hidden="true"><img src="assets/ezvid/a2b7e.svg" alt=""></div>
+    <footer class="guide-footer">
+      <a class="brand" href="ezvid.html"><img src="assets/ezvid/1b883.svg" alt="" width="26" height="26"> Ezvid</a>
+      <a class="header-button" href="https://t.me/ezvidnet/1">Telegram support</a>
+    </footer>
+  </div>
+</body>
+</html>
