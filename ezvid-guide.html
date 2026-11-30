@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configure and pay for an Ezvid API key, then integrate short-drama streaming into your website.">
+  <title>Payment & API setup | Ezvid</title>
+  <link rel="stylesheet" href="ezvid.css">
+  <link rel="stylesheet" href="ezvid-guide.css">
+</head>
+<body>
+  <div class="page guide">
+    <header class="navigation">
+      <a class="brand" href="ezvid.html"><img src="assets/ezvid/ee292.svg" alt="" width="36" height="36"> Ezvid</a>
+      <nav aria-label="Main navigation">
+        <a href="ezvid.html">Overview</a>
+        <a href="ezvid-keys.html">API keys</a>
+        <a href="ezvid-guide.html" aria-current="page">Setup guide</a>
+      </nav>
+      <a class="button contact" href="https://t.me/ezvidnet/1">Contact us</a>
+    </header>
+    <div class="hatch" aria-hidden="true"><img src="assets/ezvid/a2b7e.svg" alt=""></div>
+    <main>
+      <section class="guide-intro" aria-labelledby="guide-title">
+        <p class="guide-label">Ezvid / Setup guide</p>
+        <h1 id="guide-title">Payment &amp; API setup</h1>
+        <p>Choose providers and a request quota, pay for your key, and make your first API call. Then connect Ezvid to your website or build a streaming site.</p>
+        <div class="guide-actions">
+          <a class="button primary" href="ezvid-pricing.html">Create an API key</a>
+          <a class="button" href="#test-key">I already have a key</a>
+        </div>
+      </section>
+      <div class="hatch" aria-hidden="true"><img src="assets/ezvid/a2b7e.svg" alt=""></div>
+      <div class="guide-layout">
+        <aside class="guide-sidebar">
+          <nav aria-label="On this page">
+            <p class="guide-label">On this page</p>
+            <a href="#payment">Configure &amp; pay</a>
+            <a href="#test-key">Get &amp; test your key</a>
+            <a href="#integration">Choose an integration</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+          </nav>
+        </aside>
+        <div class="guide-content">
+          <section id="payment" aria-labelledby="payment-title">
+            <h2 id="payment-title">Configure &amp; pay</h2>
+            <ol class="guide-steps">
+              <li id="resources">
+                <h3>Choose resources</h3>
+                <p>Open <a href="https://drama.ezvid.net/create-key">Pricing</a>. Use <strong>Search resources</strong> or the <strong>Available</strong> filter to find the providers your project needs. Check the selected providers in <strong>Quote summary</strong>.</p>
+              </li>
+              <li id="quota">
+                <h3>Choose request quota</h3>
+                <p>Select the number of requests you expect to use under <strong>Choose request quota</strong>. Check the access period, quota price and estimated total in <strong>Quote summary</strong>. Use the live quote for current prices.</p>
+              </li>
+              <li id="review">
+                <h3>Review selection</h3>
+                <p>Select <strong>Review selection</strong>. Check the providers, request allowance, access period and estimated total in <strong>Review your selection</strong>. Close the review to edit your choices.</p>
+              </li>
+              <li id="checkout">
+                <h3>Continue to checkout</h3>
+                <p>Select <strong>Continue to checkout</strong>. Sign in if prompted. At checkout, verify the final amount and follow the payment instructions shown. Keep the order reference for support.</p>
+                <p class="guide-note">Ezvid provisions the key after payment is confirmed.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section id="test-key" aria-labelledby="test-title">
+            <h2 id="test-title">Get &amp; test your key</h2>
+            <p>After payment is confirmed, sign in and open <a href="https://drama.ezvid.net/login?next=%2Fapi-keys">API Keys</a>. Store the key as a server-side secret named <code>EZVID_API_KEY</code>. Keep it out of frontend code, URLs, logs and source control.</p>
+            <h3>Make your first request</h3>
+            <p>Run this example from a terminal with the environment variable configured and a key that grants access to StarShort. For another provider, use its endpoint in the <a href="https://api.ezvid.net/docs">API reference</a>.</p>
+            <figure class="guide-code">
+              <figcaption>StarShort catalog search · Bash</figcaption>
+              <pre><code>curl --fail-with-body \
+  'https://api.ezvid.net/api/starshort/search?keyword=love' \
+  --header "X-API-Key: ${EZVID_API_KEY}"</code></pre>
+            </figure>
+            <p>A successful response returns JSON. Check <a href="https://drama.ezvid.net/login?next=%2Fusage">Usage</a> to monitor requests against your quota.</p>
+          </section>
+
+          <section id="integration" aria-labelledby="integration-title">
+            <h2 id="integration-title">Choose an integration</h2>
+            <p class="guide-flow">Browser → Your backend → Ezvid API</p>
+            <div class="guide-options">
+              <article id="existing-site">
+                <h3>Add streaming to an existing website</h3>
+                <ol>
+                  <li>Add backend routes for the catalog, series details, episode list and playback.</li>
+                  <li>Have the backend validate inputs, attach the API key and return only the fields the UI needs.</li>
+                  <li>Connect your existing browse, detail and player screens. Test one series through to playback.</li>
+                </ol>
+                <a href="https://api.ezvid.net/docs">Open API reference →</a>
+              </article>
+              <article id="streaming-site">
+                <h3>Build a standalone streaming site</h3>
+                <ol>
+                  <li>Build a catalog and search page, a series detail page and an episode player.</li>
+                  <li>Use a backend route to fetch playback data when the viewer selects an episode.</li>
+                  <li>Test loading, empty results, unavailable episodes and errors before launch. Monitor request usage.</li>
+                </ol>
+                <a href="https://api.ezvid.net/docs">View NetShort in the API reference →</a>
+              </article>
+            </div>
+          </section>
+
+          <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+            <h2 id="troubleshooting-title">Troubleshooting</h2>
+            <details><summary>Review selection is unavailable</summary><p>Check that you selected at least one available resource and a request quota. Check the quote before trying again.</p></details>
+            <details><summary>Payment is pending or my API key is missing</summary><p>Check <a href="https://drama.ezvid.net/login?next=%2Forders">Billing</a> and confirm you are signed in to the workspace used at checkout. If you need help, share the order reference with <a href="https://t.me/ezvidnet/1">support</a>.</p></details>
+            <details><summary>My API request failed</summary><p>Check the <code>X-API-Key</code> header, provider access, request quota and the response details in the <a href="https://api.ezvid.net/docs">API reference</a>. If the key was exposed, rotate it in API Keys and update your backend secret.</p></details>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div class="hatch" aria-hidden="true"><img src="assets/ezvid/a2b7e.svg" alt=""></div>
+    <footer class="guide-footer">
+      <a class="brand" href="ezvid.html"><img src="assets/ezvid/ee292.svg" alt="" width="26" height="26"> Ezvid</a>
+      <a class="button contact" href="https://t.me/ezvidnet/1">Contact us</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API keys | Ezvid</title>
+  <link rel="stylesheet" href="ezvid.css">
+  <link rel="stylesheet" href="ezvid-portal.css">
+  <script src="ezvid-portal.js" defer></script>
+</head>
+<body class="portal">
+  <header class="portal-header">
+    <div><a class="portal-brand" href="ezvid.html"><img class="portal-logo" src="assets/ezvid/1b883.svg" alt=""> Ezvid</a><span class="portal-caption">API platforms</span></div>
+    <div><a href="https://t.me/ezvidnet/1"><img class="glyph" src="assets/ezvid/9af2f.svg" alt=""> Help Center</a><a href="ezvid-sign-in.html"><span class="account-initial" aria-hidden="true">D</span> Demo account <img class="glyph" src="assets/ezvid/07c62.svg" alt=""></a></div>
+  </header>
+  <aside class="portal-sidebar">
+    <nav aria-label="Account"><a href="ezvid-usage.html"><img class="glyph" src="assets/ezvid/2e544.svg" alt=""> Usage</a>
+      <a href="ezvid-keys.html" aria-current="page"><img class="glyph" src="assets/ezvid/cad21.svg" alt=""> API keys</a>
+      <a href="ezvid-billing.html"><img class="glyph" src="assets/ezvid/7373e.svg" alt=""> Billing</a>
+      <a href="ezvid-pricing.html"><img class="glyph" src="assets/ezvid/ec624.svg" alt=""> Pricing</a></nav>
+    <nav class="portal-secondary" aria-label="Support"><a href="https://api.ezvid.net/docs"><img class="glyph" src="assets/ezvid/0192a.svg" alt=""> Docs</a>
+      <a href="https://t.me/ezvidnet/1"><img class="glyph" src="assets/ezvid/f7595.svg" alt=""> Telegram</a></nav>
+    <button class="sidebar-toggle" type="button" aria-expanded="true" aria-label="Collapse navigation">‹</button>
+  </aside>
+  <main class="portal-main">
+    <div class="portal-heading"><div><h1>API keys</h1><p>Manage access, secrets and request quotas for each project.</p></div><a class="portal-button solid" href="ezvid-pricing.html"><img class="glyph" src="assets/ezvid/0fd73.svg" alt="">New API key</a></div><div class="portal-divider"><img class="glyph" src="assets/ezvid/f5d93.svg" alt=""></div>
+    <div class="portal-stats"><div class="portal-panel stat"><p>Active keys</p><strong>0</strong></div><div class="portal-panel stat"><p>Resources enabled</p><strong>0</strong></div><div class="portal-panel stat"><p>Revoked keys</p><strong>0</strong></div></div>
+    <div class="portal-filters" data-filter><label class="portal-search"><img class="glyph" src="assets/ezvid/b3e07.svg" alt=""><input type="search" aria-label="Search keys" placeholder="Search keys…"></label><select aria-label="Status"><option value="">All statuses</option><option>Active</option><option>Expired</option><option>Revoked</option></select><small data-count data-label="key" role="status"></small></div>
+    <article class="portal-panel key-card" data-filter-item data-status="Expired">
+      <div><h2>Purchased key <span class="portal-badge expired">EXPIRED</span></h2>
+        <div class="key-secret"><code>ak_••••••••</code><span><button type="button" class="icon-control" data-demo-key aria-label="Reveal key"><img class="glyph" src="assets/ezvid/80582.svg" alt=""></button><button type="button" class="icon-control" data-demo-key aria-label="Copy key"><img class="glyph" src="assets/ezvid/8b4a7.svg" alt=""></button></span></div>
+        <p class="key-meta"><span>Created Oct 6, 2026</span><span>Expires Nov 5, 2026</span><span>Last used Never</span></p>
+        <div class="quota-box"><div><strong>Quota remaining</strong><strong>999.6K / 1M</strong></div><progress aria-label="Quota remaining" value="999605" max="1000000"></progress><small>395 requests used</small></div>
+        <ul class="portal-chips"><li><img class="provider-icon" src="assets/ezvid/29cad.png" alt=""> FreeReels</li><li><img class="provider-icon" src="assets/ezvid/86e54.png" alt=""> NetShort</li><li><img class="provider-icon" src="assets/ezvid/d4c09.png" alt=""> DramaBox</li><li><img class="provider-icon" src="assets/ezvid/64c99.png" alt=""> DramaWave</li></ul>
+        <p class="portal-feedback" role="status" hidden></p>
+      </div>
+      <div class="key-actions"><a class="portal-button " href="https://drama.ezvid.net/login?next=%2Fapi-keys"><img class="glyph" src="assets/ezvid/6cff9.svg" alt="">Rotate</a><button class="portal-button" type="button" disabled>Manage access</button><a class="portal-button " href="ezvid-pricing.html"><img class="glyph" src="assets/ezvid/9ee9e.svg" alt="">Renew</a><a class="portal-button danger" href="https://drama.ezvid.net/login?next=%2Fapi-keys"><img class="glyph" src="assets/ezvid/fa068.svg" alt="">Revoke</a></div>
+    </article>
+    <p class="empty-message" data-empty hidden>No keys match your filters.</p>
+  </main>
+</body>
+</html>

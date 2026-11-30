@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create API key | Ezvid</title>
+  <link rel="stylesheet" href="ezvid.css">
+  <link rel="stylesheet" href="ezvid-portal.css">
+  <script src="ezvid-portal.js" defer></script>
+</head>
+<body class="portal">
+  <header class="portal-header">
+    <div><a class="portal-brand" href="ezvid.html"><img class="portal-logo" src="assets/ezvid/1b883.svg" alt=""> Ezvid</a><span class="portal-caption">API platforms</span></div>
+    <div><a href="https://t.me/ezvidnet/1"><img class="glyph" src="assets/ezvid/9af2f.svg" alt=""> Help Center</a><a href="ezvid-sign-in.html"><span class="account-initial" aria-hidden="true">D</span> Demo account <img class="glyph" src="assets/ezvid/07c62.svg" alt=""></a></div>
+  </header>
+  <aside class="portal-sidebar">
+    <nav aria-label="Account"><a href="ezvid-usage.html"><img class="glyph" src="assets/ezvid/2e544.svg" alt=""> Usage</a>
+      <a href="ezvid-keys.html"><img class="glyph" src="assets/ezvid/cad21.svg" alt=""> API keys</a>
+      <a href="ezvid-billing.html"><img class="glyph" src="assets/ezvid/7373e.svg" alt=""> Billing</a>
+      <a href="ezvid-pricing.html" aria-current="page"><img class="glyph" src="assets/ezvid/ec624.svg" alt=""> Pricing</a></nav>
+    <nav class="portal-secondary" aria-label="Support"><a href="https://api.ezvid.net/docs"><img class="glyph" src="assets/ezvid/0192a.svg" alt=""> Docs</a>
+      <a href="https://t.me/ezvidnet/1"><img class="glyph" src="assets/ezvid/f7595.svg" alt=""> Telegram</a></nav>
+    <button class="sidebar-toggle" type="button" aria-expanded="true" aria-label="Collapse navigation">‹</button>
+  </aside>
+  <main class="portal-main">
+    <div class="portal-heading"><div><p class="eyebrow">Create API key</p><h1>Configure your access</h1><p>Select the providers this key can access and choose your request quota.<br>Review your selection and estimated total before continuing.</p></div></div><div class="portal-divider"><img class="glyph" src="assets/ezvid/f5d93.svg" alt=""></div>
+    <form id="quote-form" class="quote-layout">
+      <div>
+        <div class="provider-heading"><h2>Choose providers</h2><small data-selected-count role="status"></small></div>
+        <div class="portal-panel provider-tools"><label class="portal-search"><img class="glyph" src="assets/ezvid/b3e07.svg" alt=""><input type="search" aria-label="Search resources" placeholder="Search resources…"></label><div class="provider-filters" role="group" aria-label="Provider availability">
+          <button type="button" data-provider-filter="available" aria-pressed="true">Available 40</button><button type="button" data-provider-filter="maintenance" aria-pressed="false">Maintenance 6</button><button type="button" data-provider-filter="upcoming" aria-pressed="false">Coming soon 10</button><button type="button" data-provider-filter="all" aria-pressed="false">All 56</button>
+        </div></div>
+        <div class="quote-providers" id="quote-providers" aria-label="Providers"></div>
+        <p class="empty-message" id="no-providers" hidden>No providers match your filters.</p>
+        <button class="portal-button provider-more" type="button" data-provider-more hidden>Show more providers</button>
+        <fieldset class="portal-panel quota-options"><legend>Choose request quota</legend><div><label><input type="radio" name="quota" value="1M"><span><strong>1M</strong> <small>requests</small><br>$3.50 / 30 days</span></label><label><input type="radio" name="quota" value="5M" checked><span><mark>Recommended</mark><strong>5M</strong> <small>requests</small><br>$5.00 / 30 days</span></label><label><input type="radio" name="quota" value="20M"><span><strong>20M</strong> <small>requests</small><br>$10.00 / 30 days</span></label></div></fieldset>
+      </div>
+      <aside class="portal-panel quote-summary"><header><h2><img class="glyph" src="assets/ezvid/d7d29.svg" alt=""> Quote summary</h2><small>30-day API key access</small></header><div class="quote-body"><small>SELECTED PROVIDERS</small><ul data-selection></ul><dl><div><dt>Quota</dt><dd data-quota></dd></div><div><dt>Quota price</dt><dd data-quota-price></dd></div><div class="quote-total"><dt>Estimated total</dt><dd data-total-price></dd></div></dl><button class="portal-button solid" type="submit">Review quote <img class="glyph" src="assets/ezvid/dd136.svg" alt=""></button><small>Review your quote before checkout.</small></div></aside>
+    </form>
+  </main>
+</body>
+</html>

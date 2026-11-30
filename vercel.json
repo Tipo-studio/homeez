@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp ezvid.html dist/index.html && cp ezvid.css dist/ && cp -R assets dist/",
+  "buildCommand": "mkdir -p dist && cp ezvid.html dist/index.html && cp ezvid*.html ezvid*.css ezvid-portal.js dist/ && cp -R assets dist/",
   "outputDirectory": "dist"
 }

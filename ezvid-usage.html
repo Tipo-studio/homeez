@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usage overview | Ezvid</title>
+  <link rel="stylesheet" href="ezvid.css">
+  <link rel="stylesheet" href="ezvid-portal.css">
+  <script src="ezvid-portal.js" defer></script>
+</head>
+<body class="portal">
+  <header class="portal-header">
+    <div><a class="portal-brand" href="ezvid.html"><img class="portal-logo" src="assets/ezvid/1b883.svg" alt=""> Ezvid</a><span class="portal-caption">API platforms</span></div>
+    <div><a href="https://t.me/ezvidnet/1"><img class="glyph" src="assets/ezvid/9af2f.svg" alt=""> Help Center</a><a href="ezvid-sign-in.html"><span class="account-initial" aria-hidden="true">D</span> Demo account <img class="glyph" src="assets/ezvid/07c62.svg" alt=""></a></div>
+  </header>
+  <aside class="portal-sidebar">
+    <nav aria-label="Account"><a href="ezvid-usage.html" aria-current="page"><img class="glyph" src="assets/ezvid/2e544.svg" alt=""> Usage</a>
+      <a href="ezvid-keys.html"><img class="glyph" src="assets/ezvid/cad21.svg" alt=""> API keys</a>
+      <a href="ezvid-billing.html"><img class="glyph" src="assets/ezvid/7373e.svg" alt=""> Billing</a>
+      <a href="ezvid-pricing.html"><img class="glyph" src="assets/ezvid/ec624.svg" alt=""> Pricing</a></nav>
+    <nav class="portal-secondary" aria-label="Support"><a href="https://api.ezvid.net/docs"><img class="glyph" src="assets/ezvid/0192a.svg" alt=""> Docs</a>
+      <a href="https://t.me/ezvidnet/1"><img class="glyph" src="assets/ezvid/f7595.svg" alt=""> Telegram</a></nav>
+    <button class="sidebar-toggle" type="button" aria-expanded="true" aria-label="Collapse navigation">‹</button>
+  </aside>
+  <main class="portal-main">
+    <div class="portal-heading"><div><h1>Usage overview</h1><p>Track requests across your providers and monitor each key’s quota.</p></div><a class="portal-button plain" href="https://api.ezvid.net/docs">API docs ↗</a></div><div class="portal-divider"><img class="glyph" src="assets/ezvid/f5d93.svg" alt=""></div>
+    <div class="usage-select"><label><img class="glyph" src="assets/ezvid/cad21.svg" alt=""> API key <select id="usage-key"><option>All API keys</option><option>Purchased key</option></select></label><small id="usage-scope">Combined usage across all API keys</small></div>
+    <div class="portal-stats"><div class="portal-panel stat"><p>Total requests<img class="glyph" src="assets/ezvid/e4406.svg" alt=""></p><strong>379</strong><small>379 requests recorded</small></div><div class="portal-panel stat"><p>Quota remaining<img class="glyph" src="assets/ezvid/9a78e.svg" alt=""></p><strong>999.6K</strong><small>Sum of individual key quotas</small></div><div class="portal-panel stat"><p>Resources used<img class="glyph" src="assets/ezvid/15c38.svg" alt=""></p><strong>3</strong><small>Across 1 key</small></div></div>
+    <section class="portal-panel portal-block">
+      <header><div><h2><img class="glyph" src="assets/ezvid/f1f3a.svg" alt=""> Usage by resource</h2><small>Combined requests across your API keys.</small></div><small>3 resources</small></header>
+      <div class="resource-toolbar" data-filter><label class="portal-search"><img class="glyph" src="assets/ezvid/b3e07.svg" alt=""><input type="search" aria-label="Search resources" placeholder="Search resources…"></label><small data-count data-label="resource" data-total role="status"></small></div>
+      <table class="resource-table"><thead><tr><th scope="col">Resource</th><th scope="col">Requests</th><th scope="col">Share of requests</th></tr></thead><tbody><tr data-filter-item><th scope="row"><img class="provider-icon" src="assets/ezvid/d4c09.png" alt=""> DramaBox</th><td>137</td><td><progress aria-label="DramaBox share" value="36.1" max="100"></progress> 36.1%</td></tr><tr data-filter-item><th scope="row"><img class="provider-icon" src="assets/ezvid/29cad.png" alt=""> FreeReels</th><td>132</td><td><progress aria-label="FreeReels share" value="34.8" max="100"></progress> 34.8%</td></tr><tr data-filter-item><th scope="row"><img class="provider-icon" src="assets/ezvid/86e54.png" alt=""> NetShort</th><td>110</td><td><progress aria-label="NetShort share" value="29" max="100"></progress> 29.0%</td></tr></tbody></table>
+      <p class="empty-message" data-empty hidden>No resources match your search.</p>
+      <footer><small>Resource usage is shared across the selected keys. Quotas are tracked per key.</small></footer>
+    </section>
+    <section class="portal-panel portal-block"><header><div><h2><img class="glyph" src="assets/ezvid/cad21.svg" alt=""> Quota by API key</h2><small>Each key has its own request allowance.</small></div></header><div class="portal-block-body quota-usage"><div><strong>Purchased key <span class="portal-badge expired">EXPIRED</span></strong><small>395 / 1M requests</small></div><progress aria-label="Quota used" value="395" max="1000000"></progress><div><small>0.0% used</small><small>999,605 remaining</small></div></div></section>
+    <section class="portal-panel portal-block"><header><div><h2><img class="glyph" src="assets/ezvid/936a6.svg" alt=""> Quick start</h2><small>Make your first request with an active key.</small></div></header><div class="portal-block-body"><div class="code-sample"><code>curl https://api.ezvid.net/api/dramawave/langs -H 'X-API-Key: YOUR_API_KEY'</code><button type="button" class="icon-control" data-copy aria-label="Copy request"><img class="glyph" src="assets/ezvid/92450.svg" alt=""></button></div><div class="usage-footer"><a href="ezvid-guide.html">Read integration guide ↗</a><small role="status" data-copy-status>Replace YOUR_API_KEY with your key.</small></div></div></section>
+  </main>
+</body>
+</html>
