@@ -8,8 +8,7 @@
 .portal { --sidebar: 232px; display: grid; grid-template: 64px 1fr / var(--sidebar) minmax(0, 1fr); min-height: 100vh; }
 .portal.is-collapsed { --sidebar: 76px; }
 .portal-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 40px 0 22px; border-bottom: 1px solid var(--frame); }
-.portal-header > div, .portal-header a:not(.profile-button), .auth-header a:not(.profile-button) { display: flex; align-items: center; gap: 9px; }
-.portal-header .header-actions > a:first-child { margin-right: 20px; }
+.portal-header > div:first-child { display: flex; align-items: center; gap: 9px; }
 .portal-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 22px/1 Inter, sans-serif; letter-spacing: -.6px; }
 .portal-logo { padding: 3px; border-radius: 8px; background: #262626; }
 .portal-caption, .eyebrow { color: var(--muted); font-size: 12px; }
@@ -174,7 +173,6 @@
 @media (max-width: 820px) {
   .portal, .portal.is-collapsed { display: block; }
   .portal-header { min-height: 58px; padding: 0 16px; }
-  .portal-header .header-actions > a:first-child { margin-right: 0; }
   .portal-sidebar { padding: 6px 12px; border-right: 0; border-bottom: 1px solid var(--edge); }
   .portal-sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
   .portal-sidebar .portal-secondary, .sidebar-toggle { display: none; }
@@ -182,7 +180,6 @@
   .quote-layout, .review-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .portal-header .header-actions, .auth-header .header-actions { font-size: 11px; }
   .portal-sidebar nav a { gap: 4px; padding: 4px; font-size: 12px; }
   .portal-heading { flex-wrap: wrap; }
   .portal-stats { gap: 6px; }
@@ -202,4 +199,9 @@
   .auth-page { padding: 8px; }
   .auth-header { padding: 0 12px; }
   .auth-stage { padding-top: 46px; min-height: 660px; }
+}
+@media (max-width: 360px) {
+  .portal-header, .auth-header { gap: 8px; padding-inline: 8px; }
+  .auth-header .portal-brand { gap: 5px; font-size: 20px; }
+  .auth-header .header-actions { flex-wrap: wrap; justify-content: flex-end; padding-block: 4px; }
 }
