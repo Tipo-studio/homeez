@@ -65,6 +65,9 @@ h3 { font: 600 18px/24px Inter, system-ui, sans-serif; letter-spacing: -.01em; }
   white-space: nowrap;
 }
 .header-button:hover { background: #eae7de; text-decoration: none; }
+.header-button.header-support { border: 0; background: transparent; }
+.header-button.header-support:hover { text-decoration: underline; }
+.header-button.profile-button { width: 44px; padding-inline: 0; }
 .profile-icon { display: grid; justify-items: center; gap: 2px; width: 16px; }
 .profile-icon::before, .profile-icon::after { content: ""; box-sizing: border-box; border: 1.5px solid currentColor; }
 .profile-icon::before { width: 7px; height: 7px; border-radius: 50%; }
